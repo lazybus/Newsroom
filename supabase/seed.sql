@@ -1,0 +1,20 @@
+-- Local seed workflow:
+-- 1. Create a Supabase Auth user in Studio or with the auth admin API.
+-- 2. Insert an organization with owner_id set to that auth.users.id.
+-- 3. The organizations_owner_membership trigger creates the owner membership automatically.
+-- 4. Then insert sample publications, stories, assets, print editions, and style guide rules.
+
+-- Example after replacing the UUID values:
+-- insert into public.organizations (id, name, slug, owner_id)
+-- values ('00000000-0000-0000-0000-000000000001', 'Example County Press', 'example-county-press', 'AUTH_USER_ID');
+--
+-- insert into public.publications (organization_id, name, publication_type)
+-- values
+--   ('00000000-0000-0000-0000-000000000001', 'Example County Herald', 'newspaper'),
+--   ('00000000-0000-0000-0000-000000000001', 'Local Life', 'lifestyle'),
+--   ('00000000-0000-0000-0000-000000000001', 'County Phonebook', 'phonebook');
+--
+-- insert into public.style_guide_rules (organization_id, name, category, pattern, replacement, guidance, severity)
+-- values
+--   ('00000000-0000-0000-0000-000000000001', 'Use adviser', 'Terminology', 'advisor', 'adviser', 'Use adviser unless quoting an official title.', 'warning'),
+--   ('00000000-0000-0000-0000-000000000001', 'Avoid promotional copy', 'Tone', null, null, 'Business profiles should stay reported and avoid advertising language unless clearly labeled.', 'suggestion');
